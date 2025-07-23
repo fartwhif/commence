@@ -55,6 +55,9 @@
     <Prefer32Bit>false</Prefer32Bit>
   </PropertyGroup>
   <ItemGroup>
+    <Reference Include="ACWatchDog.Interop">
+      <HintPath>..\dep\ACWatchDog\ACWatchDog\bin\Debug\ACWatchDog.Interop.dll</HintPath>
+    </Reference>
     <Reference Include="Decal.Adapter, Version=2.9.5.0, Culture=neutral, PublicKeyToken=bd1c8ce002ce221e, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
       <HintPath>C:\Program Files (x86)\Decal 3.0\Decal.Adapter.dll</HintPath>
@@ -104,17 +107,6 @@
     </EmbeddedResource>
   </ItemGroup>
   <ItemGroup>
-    <Content Include="ACWatchDog.exe">
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-    </Content>
-    <Content Include="ProcCmdLine32.dll">
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-    </Content>
-    <Content Include="ProcCmdLine64.dll">
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-    </Content>
-  </ItemGroup>
-  <ItemGroup>
     <BootstrapperPackage Include="Microsoft.Net.Client.3.5">
       <Visible>False</Visible>
       <ProductName>.NET Framework 3.5 SP1 Client Profile</ProductName>
@@ -143,7 +135,9 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="app.config" />
-    <None Include="installer.nsi" />
+    <None Include="installer.nsi">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
   </ItemGroup>
   <ItemGroup>
     <COMReference Include="Decal">
@@ -174,8 +168,8 @@
   </Target>
   -->
   <PropertyGroup>
-    <PreBuildEvent>
-    </PreBuildEvent>
+    <PreBuildEvent>Robocopy /S "$(SolutionDir)..\dep\ACWatchDog\ACWatchDog\bin\Debug\ " "$(TargetDir) "
+set errorlevel=0</PreBuildEvent>
     <PostBuildEvent>rem mkdir C:\Games\commence
 Robocopy /S $(TargetDir) "C:\Games\Decal Plugins\Commence"
 rem mkdir "C:\vboxshared\commence\"

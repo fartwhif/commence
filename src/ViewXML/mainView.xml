@@ -12,8 +12,12 @@
     <control progid="DecalControls.PushButton" name="btnStart" left="16" top="162" width="100" height="24" textcolor="16777215" text="Start warehouse"/>
     <control progid="DecalControls.PushButton" name="btnStop" left="132" top="162" width="100" height="24" textcolor="16777215" text="Stop warehouse"/>-->
 
-	  <control progid="DecalControls.StaticText" name="stHelp1" fontface="Courier New" left="16" top="16" width="230" height="25" text="If Auto-Enter is allowed then whenever an AC client with this account name starts the first time the enter button will be pressed automatically."/>
-	  <control progid="DecalControls.PushButton" name="btnDebug" left="16" top="50" width="230" height="24" textcolor="16777215" text="Attach Debuger"/>
+	  
+	  <control progid="DecalControls.StaticText" name="stHelp1" fontface="Arial" left="16" top="25" width="284" height="25" text="If Auto-Enter is allowed then whenever an AC client with"/>
+	  <control progid="DecalControls.StaticText" name="stHelp2" fontface="Arial" left="16" top="50" width="284" height="25" text="this account name starts the first time the enter button"/>
+	  <control progid="DecalControls.StaticText" name="stHelp3" fontface="Arial" left="16" top="75" width="284" height="25" text="will be pressed automatically."/>
+	  
+	  <!--<control progid="DecalControls.PushButton" name="btnDebug" left="16" top="50" width="230" height="24" textcolor="16777215" text="Attach Debuger"/>-->
 	  <control progid="DecalControls.Checkbox" name="cbAllowAutoLogin" left="16" top="100" width="230" height="24" text="Auto-Enter World" fontstyle="bold"/>
   </control>
 </view>
