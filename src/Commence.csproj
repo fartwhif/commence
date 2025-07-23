@@ -5,7 +5,7 @@
 		<TargetFramework>net48</TargetFramework>
 		<LangVersion>12</LangVersion>
 		<AllowUnsafeBlocks>True</AllowUnsafeBlocks>
-		<Version>0.0.1</Version>
+		<Version>0.0.2</Version>
 		<Platforms>x86</Platforms>
 		<ProjectGuid>{FA0B67C6-B99E-4A0E-8B06-07C218F4541B}</ProjectGuid>
 		<UseWindowsForms>true</UseWindowsForms>
@@ -20,6 +20,8 @@
 	</ItemGroup>
 
 	<ItemGroup>
+		<PackageReference Include="Microsoft.NET.Build.Containers" Version="9.0.303" />
+		<PackageReference Include="System.Text.Json" Version="9.0.7" />
 		<PackageReference Include="UtilityBelt.Service" Version="3.0.8" />
 	</ItemGroup>
 

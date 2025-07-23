@@ -5,10 +5,7 @@ namespace Commence
 {
     public partial class PluginCore
     {
-        private int MessageColor = 5;
-        private void InitChatEvents()
-        {
-        }
+        private int MessageColor = 4;
      
         private void WriteToChat(string message)
         {

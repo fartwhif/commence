@@ -140,6 +140,9 @@ namespace Commence
         {
             TimeSinceLoginStarted = Stopwatch.StartNew();
             loggedIn = true;
+
+            cbAllowAutoLogin.Checked = CommenceFilterGlobals.GetIsLoginAllowed(Core.CharacterFilter.AccountName, CommenceFilterGlobals.GetCharNameDigest(Core.CharacterFilter.Name));
+            cbAllowAutoLogin.Change += CbAllowAutoLogin_Change;
         }
         private void CharacterFilter_LoginComplete(object sender, EventArgs e)
         {
@@ -147,11 +150,11 @@ namespace Commence
         }
         private void CharacterFilter_Logoff(object sender, LogoffEventArgs e)
         {
-            TimeSinceLogoff = Stopwatch.StartNew();
+            
             loggedIn = false;
-            LoginAttempted = false;
-            prevPlayerCount = 0;
             FirstInner = true;
+            cbAllowAutoLogin.Change -= CbAllowAutoLogin_Change;
+            cbAllowAutoLogin.Checked = false;
         }
         private void CharacterFilter_SpellbookChange(object sender, SpellbookEventArgs e)
         {

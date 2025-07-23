@@ -5,13 +5,12 @@ using System.Diagnostics;
 namespace Commence
 {
     [FriendlyName("CommenceFilter")]
-    public class CommenceFilter : FilterBase
+    public unsafe class CommenceFilter : FilterBase
     {
         private System.Windows.Forms.Timer MainLoopTimer = null;
         private bool LoginAttempted = false;
         private int LoginPhase = 0;
         private Stopwatch TimeSinceLoginStuffAction;
-        private bool gotCharList = false;
         private Stopwatch TimeSinceStartup;
 
         protected override void Shutdown()
@@ -33,12 +32,12 @@ namespace Commence
         public CommenceFilter()
         {
             Random rand = new Random();
-            WaitTime = 1 + (rand.NextDouble() * 15);
+            WaitTime = rand.NextDouble() * 15;
         }
         private double WaitTime = 0;
         private void MainLoopTimer_Tick(object sender, EventArgs e)
         {
-            if (!CommenceFilterGlobals.PluginCoreStarted && gotCharList && TimeSinceStartup.Elapsed.TotalSeconds > WaitTime)
+            if (!CommenceFilterGlobals.PluginCoreStarted && CommenceFilterGlobals.GotCharList && TimeSinceStartup.Elapsed.TotalSeconds > WaitTime)
             {
                 DoLoginStuff();
             }
@@ -67,10 +66,10 @@ namespace Commence
                     CommenceFilterGlobals.Characters.Add(new Character(character, name, deleteTimeout));
                 }
                 CommenceFilterGlobals.Characters.Sort((a, b) => string.Compare(a.Name, b.Name, StringComparison.Ordinal));
-                gotCharList = true;
+                CommenceFilterGlobals.GotCharList = true;
             }
         }
-      
+
         private void DoLoginStuff()
         {
             if (LoginPhase == 0)
@@ -86,11 +85,6 @@ namespace Commence
                         return;
                     }
                     LoginAttempted = true;
-                    Core.Foreground();
-                    //806x632
-                    //Host.Actions.SetCursorPosition(350, 400);//crash
-                    EnumWindowsItem enumw = new EnumWindowsItem(Core.Decal.Hwnd);
-                    Input.MouseMoveAbsolute(enumw.Location.X + 350, enumw.Location.Y + 400);
                     TimeSinceLoginStuffAction = Stopwatch.StartNew();
                     LoginPhase = 1;
                 }
@@ -99,8 +93,8 @@ namespace Commence
             {
                 if (TimeSinceLoginStuffAction.ElapsedMilliseconds > 1000)
                 {
-                    Core.Foreground();
-                    Input.LeftClick();
+                    AcClient.CPlayerSystem.GetPlayerSystem()->LogOnCharacter(CommenceFilterGlobals.GetAutoLoginCharId(Core.CharacterFilter.AccountName));
+
                     TimeSinceLoginStuffAction = Stopwatch.StartNew();
                     LoginPhase = 0;
                 }

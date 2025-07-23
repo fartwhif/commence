@@ -1,4 +1,5 @@
-﻿using System;
+﻿using AcClient;
+using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Reflection;
@@ -18,6 +19,8 @@ namespace Commence
         public static CommenceFilterGlobals Instance => Nested.instance;
         public static int CharacterSlots { get => Nested.instance.characterSlots; set => Nested.instance.characterSlots = value; }
         public static List<Character> Characters { get => Nested.instance.characters; set => Nested.instance.characters = value; }
+        public static bool GotCharList { get => Nested.instance._GotCharList; set => Nested.instance._GotCharList = value; }
+        private bool _GotCharList { get; set; }
         public static bool PluginCoreStarted { get => Nested.instance.pluginCoreStarted; set => Nested.instance.pluginCoreStarted = value; }
 
         public static DateTime MostRecent_0x02CD_Packet { get => Nested.instance._MostRecent_0x02CD_Packet; set => Nested.instance._MostRecent_0x02CD_Packet = value; }
@@ -45,12 +48,21 @@ namespace Commence
             internal static readonly CommenceFilterGlobals instance = new CommenceFilterGlobals();
         }
         private static string salty = "Njø†~Û…4\u000f‚‰KK";
+        private static string salty2 = "\u0001½\u001eT\u0015ô¼b\u0005õ\u001bòk'>;";
         public static string GetCommenceDataFileName(string acctName)
         {
-            using (MD5 mD5 = MD5.Create())
-                return PluginCore.MakeValidFileName(Convert.ToBase64String(mD5.ComputeHash(Encoding.UTF8.GetBytes(acctName + salty))));
+            return md5(acctName + salty);
         }
-        public static string GetCommenceDataFilePath(string acctName)
+        public static string GetCharNameDigest(string charName)
+        {
+            return md5(charName + salty2);
+        }
+        internal static string md5(string p)
+        {
+            using (MD5 mD5 = MD5.Create())
+                return PluginCore.MakeValidFileName(Convert.ToBase64String(mD5.ComputeHash(Encoding.UTF8.GetBytes(p))));
+        }
+        public static string Get_AllowFile_FilePath(string acctName)
         {
             return Pathy.Combine(DataDir, $"{GetCommenceDataFileName(acctName)}.commence");
         }
@@ -66,28 +78,65 @@ namespace Commence
         }
         public static bool GetIsLoginAllowed(string acctName)
         {
-            return File.Exists(GetCommenceDataFilePath(acctName));
+            if (!GotCharList)
+                return false;
+            var fp = Get_AllowFile_FilePath(acctName);
+            if (!File.Exists(fp))
+                return false;
+            var logChar = File.ReadAllText(fp);
+            foreach (var ch in Characters)
+            {
+                if (logChar == GetCharNameDigest(ch.Name))
+                {
+                    return true;
+                }
+            }
+            return false;
         }
-        public static void SetIsLoginAllowed(string acctName, bool allow)
+        public static bool GetIsLoginAllowed(string acctName, string charNameDigest)
         {
-            var fp = GetCommenceDataFilePath(acctName);
-            var allowed = File.Exists(fp);
-            if (allowed && allow)
+            if (!GotCharList)
+                return false;
+            var fp = Get_AllowFile_FilePath(acctName);
+            if (!File.Exists(fp))
+                return false;
+            var logChar = File.ReadAllText(fp);
+            return logChar == charNameDigest;
+        }
+
+        public static uint GetAutoLoginCharId(string acctName)
+        {
+            if (!GetIsLoginAllowed(acctName))
+                return 0;
+            var fp = Get_AllowFile_FilePath(acctName);
+            var logChar = File.ReadAllText(fp);
+            foreach (var ch in Characters)
             {
-                return;
+                if (logChar == GetCharNameDigest(ch.Name))
+                {
+                    return (uint)ch.Id;
+                }
             }
-            else if (allowed && !allow)
+            return 0;
+        }
+        public static void SetIsLoginAllowed(string acctName, string charName, bool allow)
+        {
+            if (allow)
             {
-                File.Delete(fp);
+                CreateLoginAllowedFile(acctName, charName);
             }
-            else if (!allowed && !allow)
+            else
             {
-                return;
+                var fp = Get_AllowFile_FilePath(acctName);
+                if (File.Exists(fp))
+                    File.Delete(fp);
             }
-            else if (!allowed && allow)
-            {
-                File.Create(fp).Close();
-            }
+        }
+        private static void CreateLoginAllowedFile(string acctName, string charName)
+        {
+            var fp = Get_AllowFile_FilePath(acctName);
+            var cnd = GetCharNameDigest(charName);
+            File.WriteAllText(fp, cnd);
         }
     }
 }

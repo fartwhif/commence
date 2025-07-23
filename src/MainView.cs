@@ -1,12 +1,8 @@
 using Decal.Adapter;
 using Decal.Adapter.Wrappers;
 using Decal.Interop.Inject;
-using System;
-using System.Collections.Generic;
-using System.Text;
-using System.Windows.Forms;
-using System.Runtime.InteropServices;
 using System.Diagnostics;
+using System.Windows.Forms;
 
 namespace Commence
 {
