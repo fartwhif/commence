@@ -43,6 +43,12 @@
 		</Reference>
 	</ItemGroup>
 
+	<ItemGroup>
+	  <None Update="installer.nsi">
+	    <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+	  </None>
+	</ItemGroup>
+
 	<Target Name="PreBuild" BeforeTargets="PreBuildEvent">
 		<Exec Command="Robocopy /S &quot;$(SolutionDir)..\dep\ACWatchDog\ACWatchDog\bin\Debug\ &quot; &quot;$(TargetDir) &quot;&#xD;&#xA;set errorlevel=0" />
 	</Target>
