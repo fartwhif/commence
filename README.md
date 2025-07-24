@@ -2,8 +2,7 @@
 
 Making macroing in Asheron's Call cheesier!
 
-
-
+**Auto-Enter World for AC**
 - Auto-Enter causes the character of your choice to enter the world automatically after the game client is launched.  
 - Setup is achieved via a checkbox in-game.  Whichever char you're in world with, when you check the checkbox, is the char that will be auto entered with.
 - Already have a different char checked?  That mark is replaced with the newest.
